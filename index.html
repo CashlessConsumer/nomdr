@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoMDR — a field guide to India's merchant payment fee</title>
+<meta name="description" content="What MDR actually is, every name it hides under, the notified UPI MDR effective 15 October 2026, and the MCC codes that decide what a merchant pays. Full references.">
+<meta property="og:title" content="NoMDR — a field guide to India's merchant payment fee">
+<meta property="og:description" content="MDR returns to UPI on 15 Oct 2026. Who pays, who doesn't, every alias the fee hides under, and the MCC crosswalk.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🚫</text></svg>">
+<style>
+:root{
+  --bg:#0c0f14; --bg2:#11161f; --card:#151c28; --card2:#1a2333;
+  --line:#26314a; --tx:#e8edf6; --mut:#9aa7bd; --dim:#6b7688;
+  --acc:#ffb454; --grn:#4ade80; --red:#f87171; --blu:#7dd3fc;
+  --maxw:1060px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;padding-top:52px}
+a{color:var(--blu);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+h2{font-size:1.55rem;margin:0 0 .6rem;letter-spacing:-.02em}
+h3{font-size:1.12rem;margin:1.4rem 0 .5rem;color:var(--acc)}
+p{margin:.6rem 0}
+small,.small{font-size:.86rem}
+code{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:.05rem .35rem;font-size:.86em}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(12,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:52px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .brand{font-weight:800;color:var(--tx);font-size:1rem;letter-spacing:-.02em;margin-right:6px}
+nav .brand span{color:var(--acc)}
+nav a{color:var(--mut);font-size:.86rem}
+nav a:hover{color:var(--tx);text-decoration:none}
+nav .cta{margin-left:auto;background:var(--acc);color:#111;border-radius:6px;padding:4px 10px;font-weight:700;font-size:.82rem}
+nav .cta:hover{filter:brightness(1.08)}
+
+/* hero */
+header{padding:64px 0 40px;border-bottom:1px solid var(--line);background:
+ radial-gradient(1000px 380px at 70% -10%,rgba(255,180,84,.10),transparent 60%),
+ radial-gradient(700px 300px at 15% 0%,rgba(125,211,252,.07),transparent 60%)}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(255,180,84,.35);border-radius:99px;padding:4px 12px;margin-bottom:18px;background:rgba(255,180,84,.07)}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.03em;max-width:820px}
+h1 .strike{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:4px}
+h1 .zero{color:var(--grn)}
+.lede{max-width:760px;color:var(--mut);font-size:1.08rem;margin-top:16px}
+.countdown{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.cd-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:78px;text-align:center}
+.cd-box b{display:block;font-size:1.5rem;color:var(--acc);font-variant-numeric:tabular-nums}
+.cd-box small{color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-size:.66rem}
+.cd-live{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:.9rem}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.secnum{color:var(--dim);font-variant-numeric:tabular-nums;font-weight:700;margin-right:8px}
+
+/* cards & tables */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}}
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--card2);color:var(--acc);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(125,211,252,.03)}
+td b{color:var(--tx)}
+.mut{color:var(--mut)}
+.dim{color:var(--dim)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:5px;padding:1px 7px;vertical-align:middle}
+.tag-ok{background:rgba(74,222,128,.14);color:var(--grn);border:1px solid rgba(74,222,128,.3)}
+.tag-no{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+.tag-flat{background:rgba(125,211,252,.12);color:var(--blu);border:1px solid rgba(125,211,252,.3)}
+.tag-hi{background:rgba(255,180,84,.14);color:var(--acc);border:1px solid rgba(255,180,84,.35)}
+code.mcc{background:rgba(125,211,252,.08);border-color:rgba(125,211,252,.25);color:var(--blu)}
+
+/* anatomy flow */
+.flow{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.frow{display:grid;grid-template-columns:150px 1fr 130px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.frow .who{font-weight:700}
+.frow .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--acc),rgba(255,180,84,.25));min-width:6px}
+.frow .amt{text-align:right;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
+@media(max-width:640px){.frow{grid-template-columns:110px 1fr 90px;font-size:.85rem}}
+.fnote{font-size:.84rem;color:var(--dim);margin-top:6px}
+
+/* timeline */
+.tl{list-style:none;margin:18px 0;border-left:2px solid var(--line);padding-left:22px}
+.tl li{position:relative;margin-bottom:20px}
+.tl li::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl li.mute::before{border-color:var(--dim)}
+.tl li.mute{color:var(--mut)}
+.tl b.date{color:var(--acc);font-variant-numeric:tabular-nums;margin-right:8px}
+.tl li.mute b.date{color:var(--mut)}
+
+/* worked examples */
+.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+@media(max-width:800px){.ex{grid-template-columns:repeat(2,1fr)}}
+.ex .card{margin:0;text-align:center;padding:16px 10px}
+.ex .card .v{font-size:1.05rem;color:var(--tx)}
+.ex .card .fee{font-size:1.7rem;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.ex .card .base{font-size:.8rem;color:var(--dim)}
+
+/* callouts */
+.callout{border-left:4px solid var(--acc);background:rgba(255,180,84,.06);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.callout.warn{border-color:var(--red);background:rgba(248,113,113,.06)}
+.callout.ok{border-color:var(--grn);background:rgba(74,222,128,.06)}
+.callout .ttl{font-weight:800;margin-bottom:4px}
+
+/* refs */
+ol.refs{margin:14px 0 0 22px}
+ol.refs li{margin-bottom:8px;font-size:.9rem;color:var(--mut)}
+ol.refs li .src{color:var(--tx)}
+
+footer{padding:40px 0 64px;color:var(--dim);font-size:.88rem}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0 16px}
+.sup{color:var(--blu);font-size:.75em;vertical-align:super;margin-left:1px}
+hr.mini{border:none;border-top:1px solid var(--line);margin:22px 0}
+.anchor{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">No<span>MDR</span></span>
+    <a href="#what">What is MDR</a>
+    <a href="#names">Aliases</a>
+    <a href="#rates">Rates</a>
+    <a href="#mcc">MCCs</a>
+    <a href="#small">Small merchants</a>
+    <a href="#hide">Where it hides</a>
+    <a href="#rights">Your rights</a>
+    <a href="#timeline">Timeline</a>
+    <a class="cta" href="#refs">References</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">CashlessConsumer · field guide</span>
+    <h1>MDR isn't gone.<br>It just learned <span class="strike">new names</span> <span class="zero">new pockets</span>.</h1>
+    <p class="lede">India forced the Merchant Discount Rate to zero on UPI in January 2020. On <b>15 October 2026</b>, a government notification brings it back — 0.4% above ₹2,000, with flat fees for essential sectors and a carve-out for capital markets. This page documents what MDR actually is, every name it hides under, exactly who pays what from 15 October, the MCC codes that decide it, and every claim's source.</p>
+    <div class="countdown" id="cd">
+      <div class="cd-live"><span class="dot"></span><span id="cdtext">Loading…</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- TLDR -->
+<section class="anchor" id="tldr">
+  <div class="wrap">
+    <h2><span class="secnum">§0</span>The whole thing in one table</h2>
+    <p class="mut">Notified 14 Sept 2026 (Ministry of Finance gazette), operationalised by NPCI's circular and the Department of Financial Services FAQ of 15 Sept 2026, effective 15 Oct 2026.<sup class="sup">1,2</sup></p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Payment</th><th>Payer (you)</th><th>Merchant pays</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>P2P</b> — friends, family, self-transfers</td><td><span class="tag tag-ok">₹0</span></td><td>—</td><td class="mut">Free both sides, any amount (FAQ Q16)</td></tr>
+          <tr><td><b>Any UPI ≤ ₹2,000</b></td><td><span class="tag tag-ok">₹0</span></td><td><span class="tag tag-ok">₹0</span></td><td class="mut">>95% of UPI P2M volume (FAQ Q2)</td></tr>
+          <tr><td><b>Small merchants (P2PM)</b>, ≤ ₹1 lakh/month inward</td><td><span class="tag tag-ok">₹0</span></td><td><span class="tag tag-ok">₹0</span></td><td class="mut">Zero MDR regardless of ticket size (Q23–26)</td></tr>
+          <tr><td><b>Standard P2M</b> &gt; ₹2,000</td><td><span class="tag tag-ok">₹0</span></td><td><span class="tag tag-hi">0.4%</span> cap ₹300 at ₹75k+</td><td class="mut">FAQ Q3, Q32; worked sums in Q35</td></tr>
+          <tr><td><b>Railways · telecom · insurance · fuel · electricity · municipal water · piped gas</b> &gt; ₹2,000</td><td><span class="tag tag-ok">₹0</span></td><td><span class="tag tag-flat">flat ₹5</span></td><td class="mut">Thin-margin & public-service sectors (Q33, Q39–41)</td></tr>
+          <tr><td><b>Education fees</b> &gt; ₹2,000</td><td><span class="tag tag-ok">₹0</span></td><td><span class="tag tag-flat">flat / capped</span></td><td class="mut">"Flat-fee structures or capped processing rates" — no number published (Q42)</td></tr>
+          <tr><td><b>Capital markets</b> — MFs, brokers, dealers, platforms</td><td><span class="tag tag-ok">₹0</span></td><td><span class="tag tag-flat">0.02%</span> cap ₹300</td><td class="mut">20× cheaper than standard P2M (Q37–38)</td></tr>
+          <tr><td><b>UPI AutoPay / mandates</b></td><td><span class="tag tag-ok">₹0</span></td><td><span class="tag tag-ok">no prescribed MDR</span></td><td class="mut">Recurring utility bills, OTT, SIPs (Q22)</td></tr>
+          <tr><td><b>Credit-linked UPI</b> — RuPay credit card, credit lines</td><td>per credit rules</td><td>credit-card rules apply</td><td class="mut">Outside this MDR framework (Q36)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout ok"><div class="ttl">Two hard bans</div>
+    UPI apps <b>cannot charge platform or transaction fees</b> on any UPI payment (Q17). Merchants <b>cannot pass MDR on to customers</b> — you pay the posted price (Q34).<sup class="sup">1</sup></div>
+    <div class="callout warn"><div class="ttl">The GST hole</div>
+    The FAQ is silent on whether the MDR attracts 18% GST. In the card market it does — a "₹300 cap" would really cost ₹354, and 0.4% becomes 0.472%. Until clarified, every number on this page is pre-GST.<sup class="sup">1</sup></div>
+  </div>
+</section>
+
+<!-- WHAT IS MDR -->
+<section class="anchor" id="what">
+  <div class="wrap">
+    <h2><span class="secnum">§1</span>What MDR actually is</h2>
+    <p>The <b>Merchant Discount Rate</b> is the percentage of a transaction that is deducted before the merchant's money settles. A ₹10,000 card payment at 2% MDR lands as ₹9,800. The word "discount" is a fossil from the era of paper vouchers — it is the rate at which the acquirer "discounts" (buys) the merchant's receivable. Nothing is discounted for anyone.<sup class="sup">19,20</sup></p>
+    <p>MDR is not one fee. It is a bundle that pays four parties:</p>
+    <div class="flow">
+      <div class="frow"><span class="who">Issuing bank</span><span class="bar" style="width:70%"></span><span class="amt">~70% (interchange)</span></div>
+      <div class="frow"><span class="who">Acquiring bank</span><span class="bar" style="width:12%"></span><span class="amt">~10–15%</span></div>
+      <div class="frow"><span class="who">Card network</span><span class="bar" style="width:6%"></span><span class="amt">~3–5%</span></div>
+      <div class="frow"><span class="who">PSP / gateway</span><span class="bar" style="width:8%"></span><span class="amt">~5–10%</span></div>
+    </div>
+    <p class="fnote">Indicative split of a typical card MDR. The interchange (acquirer → issuer) is the largest slice and funds cardholder rewards; it is set by the network and historically non-negotiable.<sup class="sup">3,21</sup></p>
+    <p>The circular logic that made MDR famous: issuers need interchange to fund rewards → rewards make cardholders choose cards → merchants must accept cards → merchants pay MDR, which funds the rewards. The merchant, who makes the sale, cross-subsidises the cardholder, who holds the alternative.<sup class="sup">21</sup></p>
+    <h3>Why UPI broke the model</h3>
+    <p>UPI has no rewards to fund, no credit risk, real-time settlement, and a non-profit switch. Interchange's original justifications mostly don't apply — which is why its MDR could be set near zero without the rail collapsing, and why the return to 0.4% is an order of magnitude below card rates.<sup class="sup">21,22</sup></p>
+  </div>
+</section>
+
+<!-- ALIASES -->
+<section class="anchor" id="names">
+  <div class="wrap">
+    <h2><span class="secnum">§2</span>The many names of MDR</h2>
+    <p class="mut">Same economic event, different costumes. Watch for these words on invoices, checkout pages and merchant agreements.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>1 · Same fee, renamed (merchant pays)</h3>
+        <div class="tblwrap" style="border:none;margin:6px 0"><table style="min-width:0">
+          <tbody>
+            <tr><td><b>TDR</b> — Transaction Discount Rate</td><td class="mut">Gateway-speak, used interchangeably with MDR<sup class="sup">19</sup></td></tr>
+            <tr><td><b>MSC</b> — Merchant Service Charge</td><td class="mut">UK / acquiring-industry standard</td></tr>
+            <tr><td><b>Discount rate</b></td><td class="mut">US acquirer terminology</td></tr>
+            <tr><td><b>Processing / transaction fee</b></td><td class="mut">Blended-quote language<sup class="sup">19</sup></td></tr>
+            <tr><td><b>Commission</b></td><td class="mut">Agent & PoS sales language</td></tr>
+            <tr><td><b>Swipe fee</b></td><td class="mut">US colloquial</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>2 · The bundle, unbundled (billed separately)</h3>
+        <div class="tblwrap" style="border:none;margin:6px 0"><table style="min-width:0">
+          <tbody>
+            <tr><td><b>Interchange fee</b></td><td class="mut">Acquirer → issuer; the big slice<sup class="sup">3,21</sup></td></tr>
+            <tr><td><b>Network / assessment fee</b></td><td class="mut">Visa · Mastercard · RuPay</td></tr>
+            <tr><td><b>Acquiring fee</b></td><td class="mut">Acquirer's margin</td></tr>
+            <tr><td><b>PSP / TPAP fee</b></td><td class="mut">UPI-era: ~₹0.30–0.35 per P2M txn (2016–19)<sup class="sup">22</sup></td></tr>
+            <tr><td><b>Setup · AMC · technology fee</b></td><td class="mut">Gateway fixed charges that replace % revenue<sup class="sup">19</sup></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>3 · Shifted to the consumer</h3>
+        <div class="tblwrap" style="border:none;margin:6px 0"><table style="min-width:0">
+          <tbody>
+            <tr><td><b>Convenience fee</b></td><td class="mut">IRCTC, billers, GPay bill payments 0.5–1% + GST<sup class="sup">15</sup></td></tr>
+            <tr><td><b>Platform fee</b></td><td class="mut">Paytm ₹4–30 per recharge/bill; PhonePe on recharges<sup class="sup">16</sup></td></tr>
+            <tr><td><b>Handling fee</b></td><td class="mut">Food-delivery / e-commerce checkout</td></tr>
+            <tr><td><b>Card surcharge</b></td><td class="mut">US: up to ~3%. India: barred for debit since 2017<sup class="sup">14</sup></td></tr>
+            <tr><td><b>Wallet loading fee</b></td><td class="mut">PhonePe 1.5–3% (+GST) on credit-card loads<sup class="sup">16</sup></td></tr>
+            <tr><td><b>FX / international markup</b></td><td class="mut">3–3.5% "international" gateway rate<sup class="sup">19</sup></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>4 · The fee without the fee label</h3>
+        <div class="tblwrap" style="border:none;margin:6px 0"><table style="min-width:0">
+          <tbody>
+            <tr><td><b>PPI interchange</b></td><td class="mut">1.1% on wallet-UPI &gt; ₹2,000 (since Mar 2023) — MDR in all but name; argued to violate the PSS Act's no-merchant-fee intent<sup class="sup">7,20</sup></td></tr>
+            <tr><td><b>Instant-settlement premium</b></td><td class="mut">T+0 payout for 0.2–0.5% extra<sup class="sup">19</sup></td></tr>
+            <tr><td><b>Refund / chargeback fees</b></td><td class="mut">₹3–5 and ₹100–500 per event<sup class="sup">19</sup></td></tr>
+            <tr><td><b>Government incentives</b></td><td class="mut">₹2,000cr budget vs ~₹20,000–20,700cr est. ecosystem cost<sup class="sup">1,13</sup></td></tr>
+            <tr><td><b>Float + data monetisation</b></td><td class="mut">Wallet economics replacing interchange<sup class="sup">22</sup></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="callout"><div class="ttl">The pattern to remember</div>
+    A fee is rarely abolished; it migrates. When the law says "merchants cannot be charged", the same % reappears as a convenience fee charged to <i>you</i>, or an interchange carved out on the issuer side. Each rename is jurisdictional arbitrage on the statute's wording — not a different economic event.</div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section class="anchor" id="rates">
+  <div class="wrap">
+    <h2><span class="secnum">§3</span>The notified rates, worked out</h2>
+    <p>The official worked examples (FAQ Q35), plus the sector rates side by side:<sup class="sup">1</sup></p>
+    <div class="ex">
+      <div class="card"><div class="v">₹3,000 payment</div><div class="fee">₹12</div><div class="base">0.4% — standard P2M</div></div>
+      <div class="card"><div class="v">₹50,000 payment</div><div class="fee">₹200</div><div class="base">0.4% — standard P2M</div></div>
+      <div class="card"><div class="v">₹1,00,000 payment</div><div class="fee">₹300</div><div class="base">cap applies at ₹75,000+ (0.4% would be ₹400)</div></div>
+      <div class="card"><div class="v">₹40,000 insurance premium</div><div class="fee">₹5</div><div class="base">flat ₹5 sector — not ₹160</div></div>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Category</th><th>Above ₹2,000</th><th>Cap</th><th>Payer</th><th>Merchant's effective rate at…</th></tr></thead>
+        <tbody>
+          <tr><td>Standard P2M</td><td>0.4%</td><td>₹300 (at ₹75k+)</td><td>Merchant</td><td class="mut">₹5k→₹20 · ₹25k→₹100 · ₹1L→₹300</td></tr>
+          <tr><td>Rail, telecom, insurance, fuel, electricity, water, gas</td><td>flat ₹5</td><td>—</td><td>Merchant</td><td class="mut">₹5k→₹5 · ₹50k→₹5 · ₹5L→₹5</td></tr>
+          <tr><td>Education</td><td>flat / capped</td><td>unpublished</td><td>Institution</td><td class="mut">number not in FAQ (Q42)</td></tr>
+          <tr><td>Capital markets</td><td>0.02%</td><td>₹300</td><td>Merchant / platform</td><td class="mut">₹25k→₹5 · ₹1L→₹20 · ₹15L→₹300</td></tr>
+          <tr><td>Credit cards (comparison)</td><td>1.5–2.5%</td><td>—</td><td>Merchant</td><td class="mut">FAQ Q4</td></tr>
+          <tr><td>Debit cards (comparison)</td><td>≤0.90% (RBI cap)</td><td>—</td><td>Merchant</td><td class="mut">FAQ Q4; caps from RBI/2017-18/105<sup class="sup">3</sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mut small">How the cap works: the ₹300 ceiling applies only once the ticket reaches ₹75,000. Between ₹2,000 and ₹75,000 the merchant pays a clean 0.4%; beyond ₹75,000 the fee freezes at ₹300 — which is why a ₹15 lakh capital-market payment still just pays ₹300, and a standard-P2M ₹5 lakh payment pays the same ₹300.</p>
+    <h3>What the government says it's for</h3>
+    <p>The FAQ puts the ecosystem's running cost at <b>~₹20,000 crore/year</b> (Q10) — the Standing Committee had contrasted a ₹2,000 crore budget allocation against a ₹20,700 crore industry estimate.<sup class="sup">13</sup> Revenue is earmarked for infrastructure, cybersecurity and a <b>dedicated small-merchant fund</b> (Tier 3–6 towns, NE states, J&amp;K, Ladakh; schemes like PM SVANidhi and PM Vishwakarma), whose framework is to be finalised with RBI "within the next three months" (Q8–9, Q27).<sup class="sup">1</sup></p>
+  </div>
+</section>
+
+<!-- MCC -->
+<section class="anchor" id="mcc">
+  <div class="wrap">
+    <h2><span class="secnum">§4</span>MCC crosswalk — the code that decides your rate</h2>
+    <p>Every merchant on a digital rail carries a four-digit <b>Merchant Category Code</b> (MCC), assigned by the acquiring bank using card-network standards. Under the new framework, the MCC effectively <i>is</i> your MDR rate card: the flat-₹5 sectors, the 0.02% capital-market tier and standard 0.4% P2M all key off merchant categorisation.</p>
+    <div class="callout warn"><div class="ttl">Caveat — read before quoting this table</div>
+    The DFS FAQ and NPCI circular define the categories <b>in words only</b> — "railways, telecom services, insurance, fuel, among others" (Q33) — and publish <b>no MCC list</b>.<sup class="sup">1</sup> The MCCs below are the standard card-network codes for each sector (Visa Merchant Data Standards Manual, Mastercard Quick Reference Booklet, and bank MCC circulars).<sup class="sup">17,18</sup> The acquiring bank's categorisation — not this table — governs what a merchant is actually charged. Categorisation disputes will be the first battleground of the post-October world.</div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>MDR category (FAQ wording)</th><th>Usual MCCs</th><th>From 15 Oct 2026 (UPI)</th><th>Card-market context</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Fuel</b> — petrol pumps (Q40)</td>
+            <td><code class="mcc">5541</code> <code class="mcc">5542</code> <code class="mcc">5552</code> <code class="mcc">5172</code> <code class="mcc">5983</code></td>
+            <td><span class="tag tag-flat">flat ₹5</span></td>
+            <td class="mut">5541 = service stations; 5542 = automated fuel dispensers; 5552 = EV charging; 5172/5983 = fuel dealers<sup class="sup">17,18</sup></td>
+          </tr>
+          <tr>
+            <td><b>Railways</b> (Q33)</td>
+            <td><code class="mcc">4112</code> <code class="mcc">4011</code></td>
+            <td><span class="tag tag-flat">flat ₹5</span></td>
+            <td class="mut">4112 = passenger railways; 4011 = railroads. (Tolls are 4784 — likely standard P2M.)<sup class="sup">18</sup></td>
+          </tr>
+          <tr>
+            <td><b>Telecom</b> (Q33)</td>
+            <td><code class="mcc">4814</code> <code class="mcc">4812</code> <code class="mcc">4899</code></td>
+            <td><span class="tag tag-flat">flat ₹5</span></td>
+            <td class="mut">4814 = telecom services; 4812/4899 = telecom equipment/resale<sup class="sup">17</sup></td>
+          </tr>
+          <tr>
+            <td><b>Insurance</b> (Q39)</td>
+            <td><code class="mcc">6300</code> <code class="mcc">5960</code> <code class="mcc">6381</code> <code class="mcc">6399</code></td>
+            <td><span class="tag tag-flat">flat ₹5</span></td>
+            <td class="mut">6300 = premiums, underwriting; 5960 = direct-marketing insurance<sup class="sup">17,18</sup></td>
+          </tr>
+          <tr>
+            <td><b>Electricity · municipal water · piped gas</b> (Q41)</td>
+            <td><code class="mcc">4900</code> <code class="mcc">4911</code> <code class="mcc">4931</code> <code class="mcc">4932</code></td>
+            <td><span class="tag tag-flat">flat ₹5</span></td>
+            <td class="mut">4900 family = utilities; government-utility interchange is typically the lowest tier<sup class="sup">17,18</sup></td>
+          </tr>
+          <tr>
+            <td><b>Education</b> (Q42)</td>
+            <td><code class="mcc">8211</code> <code class="mcc">8220</code> <code class="mcc">8241</code> <code class="mcc">8244</code> <code class="mcc">8249</code> <code class="mcc">8299</code> <code class="mcc">8351</code></td>
+            <td><span class="tag tag-flat">flat / capped</span> (rate unpublished)</td>
+            <td class="mut">8211 = schools; 8220 = universities; 8299 = educational services; 8351 = child care<sup class="sup">17,18</sup></td>
+          </tr>
+          <tr>
+            <td><b>Capital markets</b> — MFs, brokers, dealers, investment platforms (Q37–38)</td>
+            <td><code class="mcc">6211</code> <code class="mcc">6220</code> <code class="mcc">6282</code> <code class="mcc">6231</code></td>
+            <td><span class="tag tag-flat">0.02%</span> cap ₹300</td>
+            <td class="mut">6211 = securities brokers/dealers; 6220 = commodity contracts; 6282 = security/commodity services NEC; 6231 = investment trusts (AMCs)<sup class="sup">18</sup></td>
+          </tr>
+          <tr>
+            <td><b>Standard P2M</b> — everything else</td>
+            <td><code class="mcc">5411</code> <code class="mcc">5812</code> <code class="mcc">5814</code> <code class="mcc">5651</code> <code class="mcc">5732</code> <code class="mcc">4784</code> <code class="mcc">…all other MCCs</code></td>
+            <td><span class="tag tag-hi">0.4%</span> cap ₹300</td>
+            <td class="mut">Groceries, restaurants, apparel, electronics, travel booking, tolls…</td>
+          </tr>
+          <tr>
+            <td><b>Small merchants / P2PM</b></td>
+            <td>any — determined by account type, not MCC</td>
+            <td><span class="tag tag-ok">₹0</span></td>
+            <td class="mut">≤ ₹1 lakh/month inward via UPI QR (Q23–24)<sup class="sup">1</sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Why the MCC matters more than ever</h3>
+    <p>The difference between categories is extreme: a ₹1,00,000 mutual-fund purchase routed as <b>capital market</b> costs ₹20; the same rupees routed as <b>standard P2M</b> cost ₹300 — 15×. A ₹5,000 fuel fill-up is ₹5 under MCC 5541; mis-tagged, it's ₹20. Merchants and platforms are already asking which MCC their UPI collections land under — that question is the practical successor to "what's your MDR?"<sup class="sup">9,10</sup></p>
+    <p class="mut small">Note: banks' MCC assignments also drive card rewards exclusions (utilities, insurance, government, rent, wallet loads are commonly excluded from cashback).<sup class="sup">17</sup> Expect the same code to matter on both the cost side and the rewards side.</p>
+  </div>
+</section>
+
+<!-- SMALL MERCHANTS -->
+<section class="anchor" id="small">
+  <div class="wrap">
+    <h2><span class="secnum">§5</span>Small merchants: the P2PM shield</h2>
+    <p>The framework's quiet centrepiece is the <b>Person-to-Person-Merchant (P2PM)</b> tier — the lakhs of shops and street vendors who receive UPI QR payments straight into personal accounts:<sup class="sup">1</sup></p>
+    <div class="grid2">
+      <div class="card">
+        <ul style="margin-left:18px">
+          <li><b>Zero MDR</b> if inward UPI ≤ <b>₹1 lakh/month</b> — regardless of individual ticket size (Q23–24)</li>
+          <li>One payment above ₹2,000 does <b>not</b> trigger MDR (Q26)</li>
+          <li>Exceed ₹1 lakh/month for <b>3 consecutive months</b> → formally reclassified as P2M and chargeable (Q29)</li>
+          <li>No new QR, re-registration or soundbox change needed (Q25)</li>
+          <li>No GST registration required for the protection (Q28)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p><b>The dedicated fund.</b> MDR revenue will partly fund a small-merchant pool: onboarding assistance for acquiring banks/PAs, transaction incentives for small and rural merchants, Tier 3–6 + NE/J&amp;K/Ladakh priority, plus notified central schemes (PM SVANidhi, PM Vishwakarma). Operational framework due with RBI within ~3 months of the FAQ — i.e. around January 2027 (Q8–9, Q27).<sup class="sup">1</sup></p>
+        <p class="mut small">Watch item: the FAQ says banks use "transaction velocity checks" on P2PM accounts. Whether the ₹1-lakh monitoring is transparent to the merchant is unstated — an accountability gap worth an RTI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIDE -->
+<section class="anchor" id="hide">
+  <div class="wrap">
+    <h2><span class="secnum">§6</span>Where the fee went during the zero-MDR years</h2>
+    <p>From 1 Jan 2020, Section 10A of the Payment and Settlement Systems Act made charging MDR on UPI and RuPay debit statutorily prohibited.<sup class="sup">4</sup> The ecosystem's costs didn't vanish — they found other exits. Documented examples from the zero-MDR era:</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Exit route</th><th>Example</th><th>Who paid</th></tr></thead>
+        <tbody>
+          <tr><td><b>Convenience fee on bill payments</b></td><td>Google Pay: 0.5–1% + GST on card-paid electricity bills; ₹3 on mobile recharges — labelled "processing fee" in places<sup class="sup">15</sup></td><td>Consumer</td></tr>
+          <tr><td><b>Platform fee</b></td><td>Paytm ₹4–30 on recharge/BPSS; PhonePe platform fees on recharges<sup class="sup">16</sup></td><td>Consumer</td></tr>
+          <tr><td><b>Wallet loading fee</b></td><td>PhonePe 1.5–3% (+GST) to load wallet by credit card<sup class="sup">16</sup></td><td>Consumer</td></tr>
+          <tr><td><b>PPI interchange</b></td><td>NPCI, Mar 2023: 1.1% on PPI-wallet UPI merchant txns &gt; ₹2,000 — paid within the rail, merchant-side in effect; publicly argued to breach the no-merchant-fee statute<sup class="sup">7,20</sup></td><td>Merchant (via rail)</td></tr>
+          <tr><td><b>Gateway extras</b></td><td>Instant settlement 0.2–0.5%; refund ₹3–5; chargeback ₹100–500; setup/AMC minimums<sup class="sup">19</sup></td><td>Merchant</td></tr>
+          <tr><td><b>Taxpayer subsidy</b></td><td>Incentive schemes from Dec 2021: ₹1,300cr FY22 (payouts: UPI ₹957cr, RuPay debit ₹432cr) and successors — against ~₹20,000cr/yr ecosystem cost<sup class="sup">5,1</sup></td><td>Taxpayer</td></tr>
+          <tr><td><b>Data / float economics</b></td><td>Payments run at a loss for engagement, monetised via lending, ads, data<sup class="sup">22</sup></td><td>Everyone, invisibly</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><div class="ttl">The lesson for 15 October onward</div>
+    The FAQ bans a platform fee on UPI (Q17) and merchant pass-through (Q34). But it does not ban a <i>convenience fee by a biller</i>, a <i>handling fee by a platform</i>, or quiet repricing of goods. The names in §2 remain the vocabulary to watch on every checkout, long after "MDR" itself is settled.<sup class="sup">1</sup></div>
+  </div>
+</section>
+
+<!-- RIGHTS -->
+<section class="anchor" id="rights">
+  <div class="wrap">
+    <h2><span class="secnum">§7</span>Your rights from 15 October</h2>
+    <div class="grid2">
+      <div class="card ok" style="border-color:rgba(74,222,128,.35)">
+        <h3 style="color:var(--grn);margin-top:0">What the government promises you</h3>
+        <ul style="margin-left:18px">
+          <li>UPI stays <b>free for consumers</b> — no charge on any payment (Q15)</li>
+          <li><b>P2P free both sides</b>, any amount, including self-transfers (Q16)</li>
+          <li>Apps <b>cannot charge platform/transaction fees</b> on UPI (Q17)</li>
+          <li>Merchants <b>cannot pass MDR to you</b> — pay the posted price (Q34)</li>
+          <li>QR payments at small vendors stay free regardless of amount (Q19)</li>
+          <li>No quotas/limits on free consumer usage (Q20)</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(248,113,113,.35)">
+        <h3 style="color:var(--red);margin-top:0">What to watch for anyway</h3>
+        <ul style="margin-left:18px">
+          <li>A "convenience fee" or "handling fee" line appearing at checkout on UPI — that's a pass-through in costume (Q34 violation)</li>
+          <li>Apps nudging you to cards/wallets with a "platform fee" — barred on UPI (Q17)</li>
+          <li>Merchants refusing UPI above a threshold or repricing — legal-ish but the stated intent is they absorb it (Q18)</li>
+          <li>Bank tagging your capital-market or fuel payment as standard P2M — you can't see it, but the merchant eats 15–20×<sup class="sup">9,10</sup></li>
+          <li>GST quietly added to the MDR — unstated in the FAQ<sup class="sup">1</sup></li>
+        </ul>
+      </div>
+    </div>
+    <h3>If you're charged anyway — the complaint ladder</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Step</th><th>Where</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>Your UPI app / bank's grievance desk</b></td><td class="mut">Every PSP must publish one; keep the transaction ID (UTR)</td></tr>
+          <tr><td>2</td><td><b>NPCI grievance</b> — npci.org.in → Dispute Management</td><td class="mut">For UPI-specific disputes the bank won't move on</td></tr>
+          <tr><td>3</td><td><b>RBI Integrated Ombudsman</b> — cms.rbi.org.in</td><td class="mut">Free; escalate after 30 days unanswered or unsatisfied</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mut small">The government itself says: verify charges only via MoF, RBI, NPCI and PIB — not forwarded messages (Q21). We agree, and we've linked the primary documents below.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="anchor" id="timeline">
+  <div class="wrap">
+    <h2><span class="secnum">§8</span>MDR in India: 2016 → 2027</h2>
+    <ul class="tl">
+      <li><b class="date">2016-04-11</b> UPI launches. Charges are implicitly zero via periodic NPCI switching-fee waivers — operational practice, not law.<sup class="sup">22</sup></li>
+      <li><b class="date">2017-12-06</b> RBI caps debit-card MDR (RBI/2017-18/105): 0.90% large merchants, 0.40% small (PoS), 0.30% QR.<sup class="sup">3</sup></li>
+      <li><b class="date">2020-01-01</b> <b>Zero MDR becomes statute.</b> Section 10A, PSS Act amended: MDR prohibited on UPI and RuPay debit; linked to mandatory acceptance under Sec 269SU, Income-tax Act.<sup class="sup">4</sup></li>
+      <li><b class="date">2021-12-15</b> Cabinet approves first incentive scheme: ₹1,300 crore for FY22, low-value txns only. Payouts: UPI ₹957cr + RuPay ₹432cr.<sup class="sup">5</sup></li>
+      <li><b class="date">2022-08-17</b> RBI Discussion Paper on Charges in Payment Systems: processing a ₹800 UPI P2M txn costs ~₹2; floats options including MDR restoration.<sup class="sup">6</sup></li>
+      <li><b class="date">2023-03</b> NPCI allows <b>PPI interchange 1.1%</b> on wallet-UPI &gt; ₹2,000 — MDR in all but name; challenged as violating the PSS Act's prohibition.<sup class="sup">7,20</sup></li>
+      <li class="mute"><b class="date">2025-03</b> Payments Council of India writes to the PM seeking reconsideration of zero MDR.<sup class="sup">8</sup></li>
+      <li class="mute"><b class="date">2026-03</b> Parliamentary Standing Committee on Finance calls zero-MDR unsustainable: ₹2,000cr budgeted vs ₹20,700cr estimated cost.<sup class="sup">13</sup></li>
+      <li class="mute"><b class="date">2026-06</b> RBI Governor Sanjay Malhotra: consumers "have to ultimately pay" for payment systems.<sup class="sup">22</sup></li>
+      <li><b class="date">2026-08-06</b> Lok Sabha passes the Taxation and Other Laws (Amendment) Bill, 2026, reopening Section 10A for a threshold-based MDR.<sup class="sup">13</sup></li>
+      <li><b class="date">2026-09-14</b> Ministry of Finance notification in the Gazette.<sup class="sup">2</sup></li>
+      <li><b class="date">2026-09-15</b> NPCI circular + DFS FAQ published: 0.4% / ₹2,000 / ₹300-cap framework, flat ₹5 sectors, 0.02% capital markets, P2PM exemption.<sup class="sup">1</sup></li>
+      <li><b class="date">2026-10-15</b> <b>MDR takes effect.</b><sup class="sup">1,2</sup></li>
+      <li class="mute"><b class="date">~2027-01</b> Small-merchant fund framework due, finalised with RBI (Q27).<sup class="sup">1</sup></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ-ish -->
+<section class="anchor" id="faq">
+  <div class="wrap">
+    <h2><span class="secnum">§9</span>Short answers to the questions everyone is asking</h2>
+    <div class="grid2">
+      <div class="card"><p><b>Will I be charged for scanning a QR at a tea stall?</b><br>No. Consumers are never charged on UPI — and that stall is almost certainly P2PM (≤₹1L/month), so the merchant pays nothing either.<sup class="sup">1</sup></p></div>
+      <div class="card"><p><b>Is my ₹50,000 rent via UPI now costlier?</b><br>For the landlord-as-merchant: only if receiving as a registered P2M — ₹200 at 0.4%. Rent MCC 6513 has no special tier in the FAQ. You pay ₹0 regardless.<sup class="sup">1</sup></p></div>
+      <div class="card"><p><b>Do I get MDR back if I return goods?</b><br>The FAQ is silent on refunds of MDR. Gateways typically charge ₹3–5 per refund event on cards; watch for the same architecture on UPI.<sup class="sup">19</sup></p></div>
+      <div class="card"><p><b>Why did my mutual-fund SIP get "free" treatment?</b><br>AutoPay mandates carry no prescribed MDR (Q22). But lump-sum purchases routed as capital-market UPI pay just 0.02% — the framework's cheapest tier after zero.<sup class="sup">1</sup></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REFS -->
+<section class="anchor" id="refs">
+  <div class="wrap">
+    <h2><span class="secnum">§10</span>References</h2>
+    <p class="mut small">Primary documents first; every number on this page resolves to one of these. Tiering: <b>P</b> = regulator/government document · <b>S</b> = reporting · <b>V</b> = vendor/pricing page.</p>
+    <ol class="refs">
+      <li><span class="src">[P]</span> Department of Financial Services (MoF) with NPCI, <i>FAQs — Merchant Discount Rate (MDR) on Select UPI (P2M) Transactions</i>, 15 Sept 2026. <a href="https://financialservices.gov.in/sites/default/files/2026-09/FAQs---Merchant-Discount-Rate--MDR--on-Select-UPI--P2M--Transactions_0.pdf">financialservices.gov.in (PDF)</a> — rates (Q3–5), bans (Q17, Q34), sectors (Q33, Q39–42), capital markets (Q37–38), P2PM (Q23–29), costs (Q10, Q14), card comparison (Q4).</li>
+      <li><span class="src">[P]</span> Ministry of Finance notification, Gazette of India, 14 Sept 2026 (reported: Business Standard, 15 Sept 2026 — <a href="https://www.business-standard.com/finance/news/npci-sets-0-4-fee-on-upi-merchant-payments-above-2-000-effective-oct-15-126091501061_1.html">"0.4% MDR kicks in from October 15"</a>).</li>
+      <li><span class="src">[P]</span> RBI circular RBI/2017-18/105, <i>Rationalisation of MDR for Debit Card Transactions</i>, 6 Dec 2017 (caps: 0.90% / 0.40% / 0.30% — explained at <a href="https://razorpay.com/blog/debit-card-mdr-in-payment-gateway-explained">Razorpay</a>).</li>
+      <li><span class="src">[P]</span> Section 10A, Payment and Settlement Systems Act 2007 (as amended, effective 1 Jan 2020 — zero MDR on UPI/RuPay debit); read with Sec 269SU, Income-tax Act 1961.</li>
+      <li><span class="src">[P]</span> Union Cabinet, <i>Incentive Scheme for Promotion of RuPay Debit Cards and Low-Value BHIM-UPI (P2M) Transactions</i>, 15 Dec 2021 — ₹1,300 crore FY22; payouts ₹957cr (UPI) + ₹432cr (RuPay).</li>
+      <li><span class="src">[P]</span> RBI, <i>Discussion Paper on Charges in Payment Systems</i>, 17 Aug 2022 — ₹2 processing cost per ₹800 P2M txn.</li>
+      <li><span class="src">[P]</span> NPCI circular on PPI-instrument UPI transactions, Mar 2023 — 1.1% interchange &gt; ₹2,000 (context: <a href="https://decentro.tech/blog/upi-charges">Decentro explainer</a>).</li>
+      <li><span class="src">[S]</span> Deccan Herald, 24 Mar 2025 — <a href="https://www.deccanherald.com/business/payments-council-requests-govt-to-reconsider-zero-md">PCI letter to PM on zero-MDR costs</a>.</li>
+      <li><span class="src">[S]</span> Times of India, 16 Sept 2026 — <a href="https://timesofindia.indiatimes.com/business/india-business/upi-charges-from-october-15-0-4-mdr-on-payments-above-rs-2000-but-flat-rs-5-fee-for-railway-tickets-fuel-insurance-and-utilities-sending-money-to-friends-family-autopay-for-ott-stays-free/articleshow/134280238.cms">"0.4% MDR above ₹2,000, flat ₹5 for railway tickets, fuel, insurance and utilities"</a>.</li>
+      <li><span class="src">[S]</span> Business Standard, 16 Sept 2026 — <a href="https://www.business-standard.com/finance/personal-finance/upi-charges-explained-what-happ">worked examples</a>; The Economic Times, 16 Sept 2026 — <a href="https://m.economictimes.com/markets/stocks/news/upi-mdr-explained-for-investors-how-will-n">capital-market tier coverage (brokers, MF, wallet top-ups)</a>; Hindustan Times, 16 Sept 2026 — <a href="https://www.hindustantimes.com/ht-explainers/upi-merchant-transactions-charges-mdr-who-pay">explainer</a>; Moneycontrol, 15 Sept 2026 — <a href="https://www.moneycontrol.com/news/india/govt-releases-faqs-on-mdr-above-rs-2-000-upi-trans">FAQ coverage</a>.</li>
+      <li><span class="src">[S]</span> Business Standard, 21 Aug 2026 — <a href="https://www.business-standard.com/finance/news/debit-card-rule-may-act-as-template-to-shield-upi-users-from-mdr-fee-126082100962_1.html">2017 debit-card no-pass-on rule as template for UPI</a>.</li>
+      <li><span class="src">[S]</span> Electronic Payments International / Economic Times — <a href="https://www.electronicpaymentsinternational.com/news/google-pay-convenience-fee-bill-payments-cards">Google Pay convenience fee 0.5–1% on card bill payments</a>.</li>
+      <li><span class="src">[S]</span> ABP Live / parliamentary reporting — <a href="https://news.abplive.com/business/upi-payments-transaction-fee-for-merchants-coming-in-two-weeks-1863205">Standing Committee: ₹2,000cr allocation vs ₹20,700cr cost estimate; Bill passage timeline</a>.</li>
+      <li><span class="src">[V]</span> Upstox News — <a href="https://upstox.com/news/personal-finance/latest-updates/paytm-vs-phonepe-fees-charges-2025-wallet-loading-utility-bill-payments-platform-fee-compared/article-179787">Paytm vs PhonePe: platform fees ₹4–30, wallet loading 1.5–3%, PPI interchange 1.1%</a>.</li>
+      <li><span class="src">[V]</span> Razorpay — <a href="https://razorpay.com/blog/convenience-fee-tdr-mdr-platform-fee-amc-setup-fee-technology-fee-of-payment-gateway">Convenience Fee, TDR, MDR, Platform Fee, AMC guide</a>; <a href="https://razorpay.com/pricing">pricing page</a> (instant settlement, refund/chargeback extras).</li>
+      <li><span class="src">[P]</span> Kotak Mahindra Bank (kotak.bank.in), <i>List of MCCs under revised fees and rewards</i>, June 2025 — <a href="https://www.kotak.bank.in/content/dam/Kotak/gsfcfiles/credit-cards/list-of-mccs-with-respect-to-revised-fees-and-rewards_june_01_2025.pdf">Indian MCC groupings PDF</a> — source for fuel/telecom/insurance/utility/education MCC sets.</li>
+      <li><span class="src">[P]</span> Visa, <i>Merchant Data Standards Manual</i> (Apr 2026) — <a href="https://usa.visa.com/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">visa.com (PDF)</a>; Mastercard, <i>Quick Reference Booklet</i> (2 June 2026) — <a href="https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-quick-reference-booklet-merchant.pdf">mastercard.com (PDF)</a> — MCC definitions incl. 5541/5542/5552, 6211/6282, 4112, 8211/8220.</li>
+      <li><span class="src">[S]</span> Medianama, <a href="https://www.medianama.com/tag/merchant-discount-rate-mdr">MDR archive</a> — PPI interchange vs PSS Act legality argument; MDR policy coverage.</li>
+      <li><span class="src">[S]</span> CashlessConsumer, <i>The True Cost of UPI</i> (Aug 2026) — <a href="https://cashlessconsumer.zo.space/upi-cost-paper">cashlessconsumer.zo.space/upi-cost-paper</a>; companion navigator <a href="https://cashlessconsumer.zo.space/upi-alternatives">Cheaper than UPI</a> (use-case costs under the new MDR).</li>
+    </ol>
+    <p class="dim small" style="margin-top:14px">MCC mapping caveat repeated for the record: the notified framework does not publish an MCC list. The crosswalk in §4 joins the FAQ's sector words to standard card-network MCCs; acquirer categorisation governs in practice. Treat the table as a map, not a rulebook.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://cashlessconsumer.zo.space/upi-cost-paper">The True Cost of UPI</a>
+      <a href="https://cashlessconsumer.zo.space/upi-alternatives">Cheaper than UPI</a>
+      <a href="https://cashlessconsumer.zo.space/payments-hub">Payments Stat Hub</a>
+      <a href="https://cyber.cashlessconsumer.in">Cyber</a>
+      <a href="https://regtrac.cashlessconsumer.in">RegTrac</a>
+      <a href="https://cashlessconsumer.in">cashlessconsumer.in</a>
+    </div>
+    <p>Built by <b>CashlessConsumer</b> — the consumer's voice in payments policy. Last updated 23 Sept 2026. Sources checked against the DFS FAQ of 15 Sept 2026; GST treatment of MDR outstanding. Corrections: open an issue on the repo.</p>
+    <p class="dim">Know the code. Watch the checkout. Question every fee that isn't called a fee.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var target=new Date("2026-10-15T00:00:00+05:30").getTime();
+  var el=document.getElementById("cdtext");
+  function tick(){
+    var now=Date.now();
+    if(now>=target){el.textContent="In force since 15 October 2026 — the fee is back.";return;}
+    var d=Math.floor((target-now)/864e5);
+    var h=Math.floor((target-now)%864e5/36e5);
+    var m=Math.floor((target-now)%36e5/6e4);
+    el.textContent="MDR returns to UPI in "+d+" days "+h+" h "+m+" m — 15 October 2026.";
+    setTimeout(tick,3e4);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
